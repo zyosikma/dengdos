@@ -13,32 +13,44 @@ const OUT = (() => {
 const TIER1_ONLY = process.argv.includes('--tier1-only');
 
 const SOURCES = [
-    // ── TIER 1: verified HTTPS / checked, small volume, high alive (30-50%) ──
-    { name: 'roosterkid-https', tier: 1, url: 'https://raw.githubusercontent.com/roosterkid/openproxylist/main/HTTPS_RAW.txt' },
-    { name: 'monosans-5min',    tier: 1, url: 'https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/http.txt' },
-    { name: 'proxifly-15min',   tier: 1, url: 'https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/http/data.txt' },
-    { name: 'jetkai-checked',   tier: 1, url: 'https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies-http.txt' },
+    // ═══ TIER 1: verified / CI-checked / 5-15min update (small, high alive 25-45%) ═══
+    { name: 'monosans-http-5min',  tier: 1, url: 'https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/http.txt' },
+    { name: 'proxifly-http-15min', tier: 1, url: 'https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/http/data.txt' },
+    { name: 'proxifly-https',      tier: 1, url: 'https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/https/data.txt' },
+    { name: 'roosterkid-https',    tier: 1, url: 'https://raw.githubusercontent.com/roosterkid/openproxylist/main/HTTPS_RAW.txt' },
+    { name: 'jetkai-checked',      tier: 1, url: 'https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies-http.txt' },
+    { name: 'proxyscan-uptime',    tier: 1, url: 'https://proxyscan.io/api/proxy?format=txt&limit=500&type=http&uptime=50&last_response=10' },
+    { name: 'prxchk-verified',     tier: 1, url: 'https://raw.githubusercontent.com/prxchk/proxy-list/main/http.txt' },
+    { name: 'iplocate-verified',   tier: 1, url: 'https://raw.githubusercontent.com/iplocate/free-proxy-list/main/protocols/http.txt' },
+    { name: 'proxyscrape-elite',   tier: 1, url: 'https://api.proxyscrape.com/v2/?request=displayproxies&protocol=http&timeout=10000&country=all&ssl=yes&anonymity=elite' },
+    { name: 'proxyscrape-alive',   tier: 1, url: 'https://api.proxyscrape.com/v2/?request=displayproxies&protocol=http&timeout=5000&country=all&ssl=all&anonymity=all' },
 
-    // ── TIER 2: frequently updated, medium volume, alive 15-30% ──
-    { name: 'vakhov-30min',     tier: 2, url: 'https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/http.txt' },
-    { name: 'mmpx12-checked',   tier: 2, url: 'https://raw.githubusercontent.com/mmpx12/proxy-list/master/http.txt' },
-    { name: 'kangproxy-id',     tier: 2, url: 'https://raw.githubusercontent.com/officialputuid/KangProxy/KangProxy/http/http.txt' },
-    { name: 'sunny9577-multi',  tier: 2, url: 'https://raw.githubusercontent.com/sunny9577/proxy-scraper/master/proxies.txt' },
-    { name: 'zloi-hideip',      tier: 2, url: 'https://raw.githubusercontent.com/zloi-user/hideip.me/main/http.txt' },
-    { name: 'yemixzy-checked',  tier: 2, url: 'https://raw.githubusercontent.com/yemixzy/proxy-list/main/proxies/http.txt' },
-    { name: 'proxy4parsing',    tier: 2, url: 'https://raw.githubusercontent.com/proxy4parsing/proxy-list/main/http.txt' },
+    // ═══ TIER 2: frequently updated, checked (medium, alive 15-30%) ═══
+    { name: 'vakhov-30min',        tier: 2, url: 'https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/http.txt' },
+    { name: 'mmpx12-checked',      tier: 2, url: 'https://raw.githubusercontent.com/mmpx12/proxy-list/master/http.txt' },
+    { name: 'vakhov-https',        tier: 2, url: 'https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/https.txt' },
+    { name: 'monosans-anon',       tier: 1, url: 'https://raw.githubusercontent.com/monosans/proxy-list/main/proxies_anonymous/http.txt' },
+    { name: 'proxy4parsing',       tier: 2, url: 'https://raw.githubusercontent.com/proxy4parsing/proxy-list/main/http.txt' },
+    { name: 'sunny9577-multi',     tier: 2, url: 'https://raw.githubusercontent.com/sunny9577/proxy-scraper/master/proxies.txt' },
+    { name: 'geonode-p4',          tier: 3, url: 'https://proxylist.geonode.com/api/proxy-list?limit=500&page=4&sort_by=lastChecked&sort_type=desc&protocols=http,https', json: 'geonode' },
+    { name: 'proxifly-all',        tier: 1, url: 'https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/all/data.txt' },
+    { name: 'aliilapro',           tier: 2, url: 'https://raw.githubusercontent.com/ALIILAPRO/Proxy/main/http.txt' },
+    { name: 'hendrikbgr-daily',    tier: 2, url: 'https://raw.githubusercontent.com/hendrikbgr/Free-Proxy-Repo/master/proxy_list.txt' },
+    { name: 'clarketm-full',       tier: 2, url: 'https://raw.githubusercontent.com/clarketm/proxy-list/master/proxy-list.txt' },
+    { name: 'geonode-p5',          tier: 3, url: 'https://proxylist.geonode.com/api/proxy-list?limit=500&page=5&sort_by=lastChecked&sort_type=desc&protocols=http,https', json: 'geonode' },
+    { name: 'skovtunenko',         tier: 2, url: 'https://raw.githubusercontent.com/skovtunenko/proxy-list/master/proxies.txt' },
+    { name: 'proxy-list-dl-v2',    tier: 2, url: 'https://www.proxy-list.download/api/v2/get?type=http' },
+    { name: 'b4rc0de-http',        tier: 2, url: 'https://raw.githubusercontent.com/B4RC0DE-TM/proxy-list/main/HTTP.txt' },
 
-    // ── TIER 3: API with server-side filter (uptime/ping) ──
-    { name: 'geonode-p1',       tier: 3, url: 'https://proxylist.geonode.com/api/proxy-list?limit=500&page=1&sort_by=lastChecked&sort_type=desc&protocols=http,https', json: 'geonode' },
-    { name: 'geonode-p2',       tier: 3, url: 'https://proxylist.geonode.com/api/proxy-list?limit=500&page=2&sort_by=lastChecked&sort_type=desc&protocols=http,https', json: 'geonode' },
-    { name: 'geonode-p3',       tier: 3, url: 'https://proxylist.geonode.com/api/proxy-list?limit=500&page=3&sort_by=lastChecked&sort_type=desc&protocols=http,https', json: 'geonode' },
-    { name: 'proxyscrape-fast', tier: 3, url: 'https://api.proxyscrape.com/v2/?request=displayproxies&protocol=http&timeout=5000&country=all&ssl=all&anonymity=all' },
-    { name: 'proxy-list.dl',    tier: 3, url: 'https://www.proxy-list.download/api/v1/get?type=http' },
+    // ═══ TIER 3: API with server-side filter (last-checked sort, uptime verified) ═══
+    { name: 'geonode-p1',          tier: 3, url: 'https://proxylist.geonode.com/api/proxy-list?limit=500&page=1&sort_by=lastChecked&sort_type=desc&protocols=http,https', json: 'geonode' },
+    { name: 'geonode-p2',          tier: 3, url: 'https://proxylist.geonode.com/api/proxy-list?limit=500&page=2&sort_by=lastChecked&sort_type=desc&protocols=http,https', json: 'geonode' },
+    { name: 'geonode-p3',          tier: 3, url: 'https://proxylist.geonode.com/api/proxy-list?limit=500&page=3&sort_by=lastChecked&sort_type=desc&protocols=http,https', json: 'geonode' },
 
-    // ── TIER 4: bulk backup (large, alive 3-8%) ──
-    { name: 'thespeedx-bulk',   tier: 4, url: 'https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt' },
-    { name: 'shiftytr-bulk',    tier: 4, url: 'https://raw.githubusercontent.com/ShiftyTR/Proxy-List/master/http.txt' },
-    { name: 'clarketm-bulk',    tier: 4, url: 'https://raw.githubusercontent.com/clarketm/proxy-list/master/proxy-list-raw.txt' },
+    // ═══ TIER 4: bulk backup (large, alive 3-8%) ═══
+    { name: 'thespeedx-bulk',      tier: 4, url: 'https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt' },
+    { name: 'shiftytr-bulk',       tier: 4, url: 'https://raw.githubusercontent.com/ShiftyTR/Proxy-List/master/http.txt' },
+    { name: 'clarketm-bulk',       tier: 4, url: 'https://raw.githubusercontent.com/clarketm/proxy-list/master/proxy-list-raw.txt' },
 ];
 
 function fetchUrl(url, timeout = 20000) {
