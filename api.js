@@ -49,7 +49,7 @@ function generateCommand(method, host, time, port) {
     case 'PRIVZ':     return `./priv-z -target ${host} -time ${time} -rate 10000 -threads 512`;
     case 'ACK':       return `./ack ${host} ${port} ${time} 4`;
     case 'TCPBYPASS': return `./tcp ${host} ${port} ${time} 32`;
-    case 'UDPHEX':    return `./hex ${host} ${port} ${time} 6`;
+    case 'UDPHEX':    return `./hex ${host} ${port} ${time} 5`;
     default:          return null;
   }
 }
