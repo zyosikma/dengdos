@@ -45,7 +45,7 @@ function generateCommand(method, host, time, port) {
     case 'HTRLS':     return `.node https.js ${host} ${time} 32 4 proxy.txt --bfm true --cache true`;
     case 'SCRAPE':    return `node sc.js`;
     case 'UDPGBPS':   return `./new ${host} ${port} ${time} 32 --bw`;
-    case 'BROWSER':   return `node browser.js ${host} ${time} 2 1 3`;
+    case 'BROWSER':   return `node browser.js ${host} ${time} 85 1`;
     case 'UDPPPS':    return `./new ${host} ${port} ${time} 32 --pps`;
     case 'FLH':       return `./flh ${host} ${time} 32 4 proxy.txt --origin-kill`;
     case 'PRIVZ':     return `./priv-z -target ${host} -time ${time} -rate 10000 -threads 512`;
